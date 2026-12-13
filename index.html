@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#070b14" />
-  <title>Earn Task — আর্ন টাস্ক</title>
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <title>Earn Task — Smart Tasks & Wallet</title>
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <!-- Firebase Compat SDKs (WebView & Browser Friendly) -->
@@ -40,7 +42,7 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
@@ -120,7 +122,7 @@
       background: linear-gradient(90deg, #fff, #34d399, #38bdf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .splash-sub {
       color: var(--muted);
@@ -228,29 +230,41 @@
 
     /* ================= INPUTS & BUTTONS ================= */
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
     .form-group label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      margin-bottom: 7px;
+      font-weight: 600;
+      letter-spacing: 0.15px;
     }
     .input-box {
       width: 100%;
-      background: rgba(7, 11, 20, 0.75);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 13px;
-      font-size: 15px;
+      background: #17233d;
+      border: 1.8px solid rgba(56, 189, 248, 0.48);
+      color: #ffffff;
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 600;
       outline: none;
-      transition: 0.2s;
+      caret-color: #34d399;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.08);
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+    .input-box::placeholder {
+      color: #9fb0c7;
+      opacity: 1;
+      font-weight: 500;
     }
     .input-box:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+      background: #1d2d4e;
+      border-color: #34d399;
+      box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.28), inset 0 1px 4px rgba(0, 0, 0, 0.24);
     }
     textarea.input-box {
       resize: vertical;
@@ -337,7 +351,7 @@
     .header-title {
       font-size: 19px;
       font-weight: 800;
-      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .header-actions {
       display: flex;
@@ -1173,16 +1187,18 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #17233d;
+      border: 1.8px solid rgba(167, 139, 250, 0.62);
       border-radius: 16px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       margin-bottom: 16px;
-      transition: border-color 0.2s;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.34), 0 4px 14px rgba(124, 58, 237, 0.16);
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
     }
     .fp-recipient-box:focus-within {
-      border-color: #8b5cf6;
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+      background: #1d2d4e;
+      border-color: #34d399;
+      box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.28);
     }
     .fp-rec-avatar {
       width: 42px;
@@ -1204,39 +1220,63 @@
     }
     .fp-rec-input-wrap label {
       display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 2px;
+      font-size: 12px;
+      color: #c4b5fd;
+      font-weight: 600;
+      margin-bottom: 3px;
     }
     .fp-rec-input-wrap input {
       width: 100%;
       background: transparent;
       border: none;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
       outline: none;
+      caret-color: #34d399;
+    }
+    .fp-rec-input-wrap input::placeholder {
+      color: #9fb0c7;
+      opacity: 1;
+      font-weight: 500;
+    }
+    .fp-edit-hint {
+      color: #a78bfa;
+      font-size: 13px;
+      opacity: 0.9;
     }
     .fp-amount-stage {
-      background: radial-gradient(circle at top, rgba(124, 58, 237, 0.16), rgba(15, 23, 42, 0.85));
-      border: 1px solid rgba(139, 92, 246, 0.28);
+      background: radial-gradient(circle at top, rgba(124, 58, 237, 0.18), rgba(15, 23, 42, 0.92));
+      border: 1.5px solid rgba(139, 92, 246, 0.34);
       border-radius: 20px;
-      padding: 18px 14px 15px;
+      padding: 16px 14px 15px;
       text-align: center;
       margin-bottom: 14px;
     }
     .fp-amount-label {
-      font-size: 12.5px;
-      color: #c4b5fd;
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-size: 13px;
+      color: #e2e8f0;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
     .fp-amount-input-row {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 6px;
       max-width: 100%;
+      min-width: 195px;
+      background: #17233d;
+      border: 2px solid rgba(52, 211, 153, 0.65);
+      border-radius: 16px;
+      padding: 8px 18px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.36), 0 0 18px rgba(16, 185, 129, 0.16);
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+    .fp-amount-input-row:focus-within {
+      background: #1d2d4e;
+      border-color: #34d399;
+      box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.3), inset 0 2px 6px rgba(0, 0, 0, 0.28);
     }
     .fp-rupee-sign {
       font-size: 32px;
@@ -1245,19 +1285,21 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .fp-amount-big {
-      width: 175px;
+      width: 132px;
       background: transparent;
       border: none;
       outline: none;
-      color: #fff;
-      font-size: 42px;
+      color: #ffffff;
+      font-size: 38px;
       font-weight: 800;
       text-align: center;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -1px;
+      letter-spacing: -0.5px;
+      caret-color: #34d399;
     }
     .fp-amount-big::placeholder {
-      color: rgba(255,255,255,0.22);
+      color: rgba(203, 213, 225, 0.58);
+      opacity: 1;
     }
     .fp-chip-row {
       display: flex;
@@ -1302,17 +1344,28 @@
     }
     .fp-note-input {
       width: 100%;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #fff;
-      padding: 10px 13px;
-      border-radius: 13px;
-      font-size: 13.5px;
+      background: #17233d;
+      border: 1.8px solid rgba(56, 189, 248, 0.48);
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
       outline: none;
+      caret-color: #34d399;
       margin-bottom: 14px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    }
+    .fp-note-input::placeholder {
+      color: #9fb0c7;
+      opacity: 1;
+      font-weight: 500;
     }
     .fp-note-input:focus {
-      border-color: #06b6d4;
+      background: #1d2d4e;
+      border-color: #34d399;
+      box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.26);
     }
     .fp-pay-btn {
       background: linear-gradient(135deg, #10b981 0%, #059669 55%, #0891b2 100%);
@@ -1471,7 +1524,7 @@
       <div class="splash-icon"><i class="fa-solid fa-bolt"></i></div>
     </div>
     <div class="splash-title">Earn Task</div>
-    <div class="splash-sub">স্মার্ট টাস্ক • দ্রুত আর্নিং • নিরাপদ ওয়ালেট</div>
+    <div class="splash-sub">Smart Tasks • Fast Earnings • Secure Wallet</div>
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
   </div>
 
@@ -1481,12 +1534,12 @@
       <div style="font-size:54px;color:var(--gold);margin-bottom:14px;">
         <i class="fa-solid fa-screwdriver-wrench"></i>
       </div>
-      <h2 style="font-size:23px;margin-bottom:10px;">অ্যাপ মেইনটেনেন্স চলছে</h2>
+      <h2 style="font-size:23px;margin-bottom:10px;">App Under Maintenance</h2>
       <p id="maintenanceMsgText" style="color:var(--muted);font-size:15px;line-height:1.6;">
-        আমরা অ্যাপটি আরও উন্নত করছি। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।
+        We are improving the app experience. Please check back again shortly.
       </p>
       <div class="support-box">
-        <div style="font-size:13px;color:#fde68a;">জরুরি প্রয়োজনে যোগাযোগ করুন</div>
+        <div style="font-size:13px;color:#fde68a;">Need urgent help? Contact support</div>
         <a href="tel:8391921082" class="support-phone"><i class="fa-solid fa-phone"></i> 8391921082</a>
       </div>
     </div>
@@ -1501,31 +1554,31 @@
       </div>
 
       <div class="tabs-switch">
-        <button id="tabLoginBtn" class="active" onclick="switchAuthMode('login')">লগইন</button>
-        <button id="tabSignupBtn" onclick="switchAuthMode('signup')">নতুন একাউন্ট</button>
+        <button id="tabLoginBtn" class="active" onclick="switchAuthMode('login')">Login</button>
+        <button id="tabSignupBtn" onclick="switchAuthMode('signup')">Sign Up</button>
       </div>
 
       <div id="signupNameGroup" class="form-group hidden">
-        <label>আপনার পুরো নাম</label>
-        <input type="text" id="authName" class="input-box" placeholder="যেমন: সুদীপ্ত খান" />
+        <label>Full Name</label>
+        <input type="text" id="authName" class="input-box" placeholder="e.g. John Doe" />
       </div>
 
       <div class="form-group">
-        <label>ইমেইল অ্যাড্রেস</label>
+        <label>Email Address</label>
         <input type="email" id="authEmail" class="input-box" placeholder="example@gmail.com" />
       </div>
 
       <div class="form-group">
-        <label>পাসওয়ার্ড</label>
-        <input type="password" id="authPassword" class="input-box" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" />
+        <label>Password</label>
+        <input type="password" id="authPassword" class="input-box" placeholder="Minimum 6 characters" />
       </div>
 
       <button id="authSubmitBtn" class="btn btn-primary" onclick="handleAuthSubmit()">
-        <i class="fa-solid fa-right-to-bracket"></i> লগইন করুন
+        <i class="fa-solid fa-right-to-bracket"></i> Login
       </button>
 
       <p style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:16px;">
-        সুরক্ষিত Firebase Authentication দ্বারা পরিচালিত
+        Secured by Firebase Authentication
       </p>
     </div>
   </div>
@@ -1534,8 +1587,8 @@
   <div id="subLockScreen" class="full-screen-view hidden">
     <div class="auth-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <span class="badge badge-gold"><i class="fa-solid fa-crown"></i> প্রিমিয়াম অ্যাক্সেস</span>
-        <button class="btn btn-ghost btn-sm" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> লগআউট</button>
+        <span class="badge badge-gold"><i class="fa-solid fa-crown"></i> PREMIUM ACCESS</span>
+        <button class="btn btn-ghost btn-sm" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
       </div>
 
       <!-- Not Subscribed View -->
@@ -1543,22 +1596,22 @@
         <div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#f59e0b,#ea580c);display:flex;align-items:center;justify-content:center;font-size:34px;margin:6px auto 14px;box-shadow:0 10px 26px rgba(245,158,11,0.35);">
           <i class="fa-solid fa-lock"></i>
         </div>
-        <h2 style="font-size:22px;margin-bottom:6px;">সাবস্ক্রিপশন প্রয়োজন</h2>
+        <h2 style="font-size:22px;margin-bottom:6px;">Subscription Required</h2>
         <p style="color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:16px;">
-          <b>Earn Task</b> অ্যাপে প্রবেশ করতে এবং প্রতিদিন টাস্ক করে ইনকাম করতে আপনাকে সাপ্তাহিক সাবস্ক্রিপশন নিতে হবে।
+          Activate a weekly subscription to unlock <b>Earn Task</b> and start completing daily earning tasks.
         </p>
 
         <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);border-radius:18px;padding:16px;margin-bottom:18px;">
-          <div style="font-size:13px;color:#a7f3d0;">সাপ্তাহিক প্ল্যান (৭ দিন মেয়াদ)</div>
-          <div style="font-size:36px;font-weight:800;color:#34d399;font-family:'Plus Jakarta Sans',sans-serif;">₹10 <span style="font-size:14px;font-weight:500;color:var(--muted);">/ ১ সপ্তাহ</span></div>
+          <div style="font-size:13px;color:#a7f3d0;">Weekly Plan (7 Days Validity)</div>
+          <div style="font-size:36px;font-weight:800;color:#34d399;font-family:'Plus Jakarta Sans',sans-serif;">₹10 <span style="font-size:14px;font-weight:500;color:var(--muted);">/ 1 Week</span></div>
           <div style="font-size:12.5px;color:#cbd5e1;margin-top:6px;">
-            <i class="fa-solid fa-check-circle" style="color:var(--primary);"></i> আনলিমিটেড ট্রেন্ডিং টাস্ক •
-            <i class="fa-solid fa-check-circle" style="color:var(--primary);"></i> ইনস্ট্যান্ট উইথড্রয়াল
+            <i class="fa-solid fa-check-circle" style="color:var(--primary);"></i> Unlimited Trending Tasks •
+            <i class="fa-solid fa-check-circle" style="color:var(--primary);"></i> Fast UPI Withdrawals
           </div>
         </div>
 
         <button class="btn btn-gold" onclick="openSubPaymentModal()">
-          <i class="fa-solid fa-cart-shopping"></i> সাবস্ক্রিপশন কিনুন (₹10)
+          <i class="fa-solid fa-cart-shopping"></i> Buy Subscription (₹10)
         </button>
       </div>
 
@@ -1567,28 +1620,28 @@
         <div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#06b6d4,#2563eb);display:flex;align-items:center;justify-content:center;font-size:32px;margin:6px auto 14px;box-shadow:0 10px 26px rgba(6,182,212,0.35);">
           <i class="fa-solid fa-hourglass-half fa-spin"></i>
         </div>
-        <h2 style="font-size:21px;color:#38bdf8;margin-bottom:8px;">পেমেন্ট পেন্ডিং অবস্থায় আছে</h2>
+        <h2 style="font-size:21px;color:#38bdf8;margin-bottom:8px;">Payment Verification Pending</h2>
         <p style="color:#e2e8f0;font-size:14.5px;line-height:1.6;">
-          আপনার সাবস্ক্রিপশন রিকোয়েস্ট সফলভাবে জমা হয়েছে। অ্যাডমিন এটি যাচাই করে অ্যাপ্রুভ করার পর আপনি অ্যাপে প্রবেশ করতে পারবেন।
+          Your subscription request has been submitted. You will get full access as soon as the admin verifies and approves your payment.
         </p>
         <div class="badge badge-cyan" style="margin:12px 0;padding:7px 14px;font-size:13px;">
-          <i class="fa-regular fa-clock"></i> এটি কনফার্ম হতে ১ ঘণ্টা সময় লাগতে পারে
+          <i class="fa-regular fa-clock"></i> Approval may take up to 1 hour
         </div>
         <div style="font-size:13px;color:var(--muted);margin-bottom:6px;">
-          জমা দেওয়া Transaction ID: <b id="pendingUtrDisplay" style="color:#fff;">---</b>
+          Submitted Transaction ID: <b id="pendingUtrDisplay" style="color:#fff;">---</b>
         </div>
 
         <div class="support-box">
           <p style="font-size:13.5px;color:#fde68a;line-height:1.5;">
-            পেমেন্ট কনফার্ম করানোর জন্য যদি দেরি হয়, তবে নিচের সাপোর্ট নাম্বারে সরাসরি কল করে যোগাযোগ করে নিতে পারেন:
+            If confirmation is delayed, you can call our support number directly for quick approval:
           </p>
           <a href="tel:8391921082" class="support-phone" onclick="SoundFX.click()">
-            <i class="fa-solid fa-phone-volume"></i> 8391921082 (কল করুন)
+            <i class="fa-solid fa-phone-volume"></i> 8391921082 (Call Now)
           </a>
         </div>
 
         <button class="btn btn-ghost" style="margin-top:14px;" onclick="openSubPaymentModal()">
-          <i class="fa-solid fa-rotate-right"></i> ভুল UTR দিয়েছেন? আবার সাবমিট করুন
+          <i class="fa-solid fa-rotate-right"></i> Entered wrong UTR? Submit again
         </button>
       </div>
     </div>
@@ -1621,37 +1674,37 @@
       <div id="adminHomeBanner" class="admin-banner hidden">
         <div>
           <span class="badge badge-purple" style="margin-bottom:6px;"><i class="fa-solid fa-shield-halved"></i> SUPER ADMIN</span>
-          <h3 style="font-size:16px;">অ্যাডমিন কন্ট্রোল প্যানেল</h3>
-          <p style="font-size:12px;color:#c4b5fd;">টাস্ক, পেমেন্ট, সাবস্ক্রিপশন ও মেইনটেনেন্স</p>
+          <h3 style="font-size:16px;">Admin Control Panel</h3>
+          <p style="font-size:12px;color:#c4b5fd;">Tasks, Payouts, Subscriptions & Maintenance</p>
         </div>
         <button class="btn btn-purple btn-sm" onclick="openAdminPanel()">
-          <i class="fa-solid fa-sliders"></i> খুলুন
+          <i class="fa-solid fa-sliders"></i> Open
         </button>
       </div>
 
       <!-- Daily Login Reward Card -->
       <div class="daily-card">
         <div style="z-index:2;">
-          <span class="badge badge-green" style="margin-bottom:6px;"><i class="fa-solid fa-gift"></i> ডেইলি লগইন রিওয়ার্ড</span>
-          <h3 style="font-size:17px;">প্রতিদিন ক্লাইম করুন ₹<span id="dailyRewardVal">1</span></h3>
+          <span class="badge badge-green" style="margin-bottom:6px;"><i class="fa-solid fa-gift"></i> DAILY LOGIN REWARD</span>
+          <h3 style="font-size:17px;">Claim ₹<span id="dailyRewardVal">1</span> Daily</h3>
           <p id="dailyRewardStatus" style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">
-            লিডারবোর্ডে এগিয়ে থাকতে প্রতিদিন লগইন রিওয়ার্ড নিন!
+            Claim your daily login bonus to climb the leaderboard!
           </p>
         </div>
         <button id="claimDailyBtn" class="btn btn-primary btn-sm" style="z-index:2;white-space:nowrap;" onclick="claimDailyReward()">
-          <i class="fa-solid fa-coins"></i> ক্লাইম
+          <i class="fa-solid fa-coins"></i> Claim
         </button>
       </div>
 
       <!-- Trending Tasks Section -->
       <div class="section-head">
-        <h2><i class="fa-solid fa-fire" style="color:var(--gold);"></i> ট্রেন্ডিং টাস্ক</h2>
-        <span class="badge badge-gold" id="trendingCountBadge">0 টি</span>
+        <h2><i class="fa-solid fa-fire" style="color:var(--gold);"></i> Trending Tasks</h2>
+        <span class="badge badge-gold" id="trendingCountBadge">0 Tasks</span>
       </div>
       <div id="trendingTasksList">
         <div class="empty-state">
           <i class="fa-solid fa-fire-flame-curved"></i>
-          <p>ট্রেন্ডিং টাস্ক লোড হচ্ছে...</p>
+          <p>Loading trending tasks...</p>
         </div>
       </div>
     </section>
@@ -1659,13 +1712,13 @@
     <!-- ============ TAB 2: TASK ============ -->
     <section id="tab-task" class="page-section hidden">
       <div class="section-head">
-        <h2><i class="fa-solid fa-list-check" style="color:var(--accent);"></i> সমস্ত টাস্ক</h2>
-        <span class="badge badge-cyan" id="allTasksCountBadge">0 টি টাস্ক</span>
+        <h2><i class="fa-solid fa-list-check" style="color:var(--accent);"></i> All Tasks</h2>
+        <span class="badge badge-cyan" id="allTasksCountBadge">0 Tasks</span>
       </div>
       <div id="allTasksList">
         <div class="empty-state">
           <i class="fa-solid fa-clipboard-list"></i>
-          <p>টাস্ক লোড হচ্ছে...</p>
+          <p>Loading tasks...</p>
         </div>
       </div>
     </section>
@@ -1673,11 +1726,11 @@
     <!-- ============ TAB 3: LEADERBOARD ============ -->
     <section id="tab-leaderboard" class="page-section hidden">
       <div class="section-head">
-        <h2><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> লিডারবোর্ড</h2>
-        <span class="badge badge-green">লাইভ র‍্যাংকিং</span>
+        <h2><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> Leaderboard</h2>
+        <span class="badge badge-green">Live Ranking</span>
       </div>
       <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
-        সর্বোচ্চ লগইন রিওয়ার্ড ক্লাইম এবং ওয়ালেট ব্যালেন্সের ভিত্তিতে সেরা ইউজারদের তালিকা।
+        Top ranked members based on highest wallet balance and daily login reward claims.
       </p>
       <div id="leaderboardPodium" class="podium"></div>
       <div id="leaderboardList"></div>
@@ -1691,12 +1744,12 @@
           <span style="font-weight:700;font-size:13px;letter-spacing:1px;opacity:0.9;">EARN TASK WALLET</span>
         </div>
         <div class="vc-balance">
-          <small>মোট ওয়ালেট ব্যালেন্স</small>
+          <small>Total Wallet Balance</small>
           <h2>₹<span id="walletBalanceDisplay">0.00</span></h2>
         </div>
         <div class="vc-bottom">
           <div>
-            <small style="font-size:11px;opacity:0.75;display:block;">একাউন্ট হোল্ডার</small>
+            <small style="font-size:11px;opacity:0.75;display:block;">Account Holder</small>
             <strong id="walletHolderName" style="font-size:14px;">---</strong>
           </div>
           <button class="btn btn-gold btn-sm" onclick="openWithdrawModal()">
@@ -1706,12 +1759,12 @@
       </div>
 
       <div class="section-head">
-        <h2><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> উইথড্রয়াল লাইভ ট্র্যাকিং</h2>
+        <h2><i class="fa-solid fa-clock-rotate-left" style="color:var(--primary);"></i> Live Withdrawal Tracking</h2>
       </div>
       <div id="withdrawHistoryList">
         <div class="empty-state">
           <i class="fa-solid fa-receipt"></i>
-          <p>এখনও কোনো উইথড্রয়াল হিস্ট্রি নেই।</p>
+          <p>No withdrawal history yet.</p>
         </div>
       </div>
     </section>
@@ -1726,17 +1779,17 @@
           </button>
         </div>
         <div id="profileMenuDropdown" class="profile-menu-dropdown hidden">
-          <button onclick="openInfoModal('privacy')"><i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i> প্রাইভেসি পলিসি</button>
-          <button onclick="openInfoModal('about')"><i class="fa-solid fa-circle-info" style="color:var(--primary);"></i> অ্যাবাউট অ্যাপ</button>
-          <button onclick="openEditNameModal()"><i class="fa-solid fa-pen" style="color:var(--gold);"></i> নাম পরিবর্তন করুন</button>
-          <button onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket" style="color:#94a3b8;"></i> লগআউট</button>
-          <button class="danger" onclick="openDeleteAccountModal()"><i class="fa-solid fa-trash-can"></i> একাউন্ট ডিলিট</button>
+          <button onclick="openInfoModal('privacy')"><i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i> Privacy Policy</button>
+          <button onclick="openInfoModal('about')"><i class="fa-solid fa-circle-info" style="color:var(--primary);"></i> About App</button>
+          <button onclick="openEditNameModal()"><i class="fa-solid fa-pen" style="color:var(--gold);"></i> Edit Name</button>
+          <button onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket" style="color:#94a3b8;"></i> Logout</button>
+          <button class="danger" onclick="openDeleteAccountModal()"><i class="fa-solid fa-trash-can"></i> Delete Account</button>
         </div>
 
         <!-- Avatar with Cloudinary Upload -->
         <div class="avatar-upload-wrap">
           <img id="profileAvatarImg" src="https://ui-avatars.com/api/?name=User&background=10b981&color=fff&size=200" alt="Profile" />
-          <label class="avatar-cam-btn" for="avatarFileInput" title="ছবি পরিবর্তন করুন">
+          <label class="avatar-cam-btn" for="avatarFileInput" title="Change Profile Photo">
             <i class="fa-solid fa-camera"></i>
           </label>
           <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="uploadProfilePhoto(this)" />
@@ -1746,22 +1799,22 @@
         <p id="profileEmailDisplay" style="font-size:13px;color:var(--muted);margin-top:2px;">---</p>
 
         <div id="profileSubBadgeWrap" style="margin-top:10px;">
-          <span class="badge badge-green"><i class="fa-solid fa-crown"></i> সক্রিয় সাবস্ক্রিপশন</span>
+          <span class="badge badge-green"><i class="fa-solid fa-crown"></i> Active Subscription</span>
         </div>
         <p id="profileSubExpiry" style="font-size:12px;color:#94a3b8;margin-top:5px;"></p>
 
         <div class="profile-stats">
           <div class="stat-box">
             <strong style="color:#34d399;">₹<span id="statBalance">0</span></strong>
-            <span>ব্যালেন্স</span>
+            <span>Balance</span>
           </div>
           <div class="stat-box">
             <strong style="color:#fbbf24;"><span id="statClaims">0</span></strong>
-            <span>লগইন ক্লাইম</span>
+            <span>Login Claims</span>
           </div>
           <div class="stat-box">
             <strong style="color:#38bdf8;"><span id="statRank">#-</span></strong>
-            <span>র‍্যাংক</span>
+            <span>Rank</span>
           </div>
         </div>
       </div>
@@ -1773,13 +1826,13 @@
             <i class="fa-solid fa-paper-plane"></i>
           </div>
           <div>
-            <div class="fp-trigger-pill"><i class="fa-solid fa-bolt"></i> ইনস্ট্যান্ট • ০% চার্জ</div>
-            <div class="fp-trigger-title">ফ্রেন্ড পেমেন্ট</div>
-            <div class="fp-trigger-sub">বন্ধুকে ওয়ালেট থেকে সরাসরি টাকা পাঠান</div>
+            <div class="fp-trigger-pill"><i class="fa-solid fa-bolt"></i> INSTANT • 0% FEE</div>
+            <div class="fp-trigger-title">Friend Payment</div>
+            <div class="fp-trigger-sub">Send wallet balance directly to friends</div>
           </div>
         </div>
         <div class="fp-trigger-cta">
-          পে করুন <i class="fa-solid fa-chevron-right"></i>
+          Pay Now <i class="fa-solid fa-chevron-right"></i>
         </div>
       </div>
     </section>
@@ -1788,23 +1841,23 @@
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
         <i class="fa-solid fa-house"></i>
-        <span>হোম</span>
+        <span>Home</span>
       </button>
       <button class="nav-btn" data-tab="task" onclick="switchTab('task')">
         <i class="fa-solid fa-list-check"></i>
-        <span>টাস্ক</span>
+        <span>Tasks</span>
       </button>
       <button class="nav-btn" data-tab="leaderboard" onclick="switchTab('leaderboard')">
         <i class="fa-solid fa-trophy"></i>
-        <span>লিডারবোর্ড</span>
+        <span>Leaderboard</span>
       </button>
       <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">
         <i class="fa-solid fa-wallet"></i>
-        <span>ওয়ালেট</span>
+        <span>Wallet</span>
       </button>
       <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
         <i class="fa-solid fa-user"></i>
-        <span>প্রোফাইল</span>
+        <span>Profile</span>
       </button>
     </nav>
   </div>
@@ -1813,41 +1866,41 @@
   <div id="subPaymentModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <h3><i class="fa-solid fa-crown" style="color:var(--gold);"></i> সাবস্ক্রিপশন পেমেন্ট (₹10)</h3>
+        <h3><i class="fa-solid fa-crown" style="color:var(--gold);"></i> Subscription Payment (₹10)</h3>
         <button class="close-btn" onclick="closeModal('subPaymentModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <p style="font-size:13.5px;color:#cbd5e1;line-height:1.5;">
-        নিচের ভার্চুয়াল UPI আইডিতে <b>₹10</b> পেমেন্ট করুন এবং পেমেন্ট করার পর Transaction ID (UTR) নিচে লিখে কনফার্ম করুন।
+        Pay <b>₹10</b> to the virtual UPI ID below, then enter your Transaction ID (UTR) and tap Confirm.
       </p>
 
       <div class="upi-box">
         <div>
-          <div style="font-size:11px;color:var(--muted);">ভার্চুয়াল UPI আইডি</div>
+          <div style="font-size:11px;color:var(--muted);">Virtual UPI ID</div>
           <div class="upi-id-text">8391921082@ibl</div>
         </div>
         <button class="btn btn-primary btn-sm" onclick="copyText('8391921082@ibl')">
-          <i class="fa-regular fa-copy"></i> কপি
+          <i class="fa-regular fa-copy"></i> Copy
         </button>
       </div>
 
       <div class="form-group">
-        <label>Transaction ID / UTR নাম্বার *</label>
-        <input type="text" id="subUtrInput" class="input-box" placeholder="১২ ডিজিটের UTR / Transaction ID লিখুন" />
+        <label>Transaction ID / UTR Number *</label>
+        <input type="text" id="subUtrInput" class="input-box" placeholder="Enter 12-digit UTR / Transaction ID" />
       </div>
 
       <div class="form-group">
-        <label>পেমেন্ট স্ক্রিনশট (ঐচ্ছিক - দ্রুত ভেরিফিকেশনের জন্য)</label>
+        <label>Payment Screenshot (Optional - for faster verification)</label>
         <input type="file" id="subScreenshotInput" accept="image/*" class="input-box" style="padding:9px;" />
       </div>
 
       <button id="confirmSubBtn" class="btn btn-gold" onclick="submitSubscriptionPayment()">
-        <i class="fa-solid fa-check-double"></i> পেমেন্ট কনফার্ম করুন
+        <i class="fa-solid fa-check-double"></i> Confirm Payment
       </button>
 
       <div class="support-box">
         <p style="font-size:12.5px;color:#fde68a;line-height:1.45;">
-          অ্যাপ্রুভ হতে ১ ঘণ্টা সময় লাগতে পারে। দেরি হলে সরাসরি কল করুন:
+          Approval may take up to 1 hour. Call support if delayed:
         </p>
         <a href="tel:8391921082" class="support-phone" style="padding:8px 14px;font-size:13.5px;">
           <i class="fa-solid fa-phone"></i> 8391921082
@@ -1860,22 +1913,22 @@
   <div id="withdrawModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <h3><i class="fa-solid fa-wallet" style="color:var(--primary);"></i> টাকা উইথড্র করুন</h3>
+        <h3><i class="fa-solid fa-wallet" style="color:var(--primary);"></i> Withdraw Funds</h3>
         <button class="close-btn" onclick="closeModal('withdrawModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;">
-        উপলব্ধ ব্যালেন্স: <b style="color:#34d399;">₹<span id="modalWithdrawBalance">0</span></b>
+        Available Balance: <b style="color:#34d399;">₹<span id="modalWithdrawBalance">0</span></b>
       </div>
       <div class="form-group">
-        <label>আপনার UPI আইডি</label>
-        <input type="text" id="withdrawUpiInput" class="input-box" placeholder="যেমন: yourname@ybl / @paytm / @ibl" />
+        <label>Your UPI ID</label>
+        <input type="text" id="withdrawUpiInput" class="input-box" placeholder="e.g. yourname@ybl / @paytm / @ibl" />
       </div>
       <div class="form-group">
-        <label>টাকার পরিমাণ (₹)</label>
-        <input type="number" id="withdrawAmountInput" class="input-box" placeholder="উইথড্র অ্যামাউন্ট লিখুন" min="1" />
+        <label>Amount (₹)</label>
+        <input type="number" id="withdrawAmountInput" class="input-box" placeholder="Enter withdrawal amount" min="1" />
       </div>
       <button id="submitWithdrawBtn" class="btn btn-primary" onclick="submitWithdrawal()">
-        <i class="fa-solid fa-paper-plane"></i> উইথড্র রিকোয়েস্ট পাঠান
+        <i class="fa-solid fa-paper-plane"></i> Submit Withdrawal Request
       </button>
     </div>
   </div>
@@ -1890,8 +1943,8 @@
           <div class="fp-header-brand">
             <div class="fp-header-logo"><i class="fa-solid fa-indian-rupee-sign"></i></div>
             <div>
-              <h3 style="font-size:17px;font-weight:800;color:#fff;line-height:1.2;">ফ্রেন্ড পেমেন্ট</h3>
-              <span style="font-size:11.5px;color:#ddd6fe;"><i class="fa-solid fa-shield-check"></i> সুরক্ষিত ইনস্ট্যান্ট ওয়ালেট পে</span>
+              <h3 style="font-size:17px;font-weight:800;color:#fff;line-height:1.2;">Friend Payment</h3>
+              <span style="font-size:11.5px;color:#ddd6fe;"><i class="fa-solid fa-shield-check"></i> Secure Instant Wallet Transfer</span>
             </div>
           </div>
           <button class="close-btn" onclick="closeFriendPayModal()"><i class="fa-solid fa-xmark"></i></button>
@@ -1899,17 +1952,18 @@
 
         <div class="fp-body">
           <!-- Recipient Email -->
-          <div class="fp-recipient-box">
+          <div class="fp-recipient-box" onclick="document.getElementById('friendEmailInput').focus()">
             <div id="fpRecAvatar" class="fp-rec-avatar"><i class="fa-solid fa-user"></i></div>
             <div class="fp-rec-input-wrap">
-              <label>যাকে পাঠাবেন (বন্ধুর রেজিস্টার্ড ইমেইল)</label>
-              <input type="email" id="friendEmailInput" placeholder="friend@gmail.com" oninput="updateFriendPayPreview()" autocomplete="off" />
+              <label>Pay To (Friend's Registered Email)</label>
+              <input type="email" id="friendEmailInput" placeholder="Enter friend@gmail.com" oninput="updateFriendPayPreview()" autocomplete="off" />
             </div>
+            <i class="fa-solid fa-pen fp-edit-hint"></i>
           </div>
 
           <!-- Big PhonePe-Style Amount Stage -->
           <div class="fp-amount-stage">
-            <div class="fp-amount-label">টাকার পরিমাণ লিখুন</div>
+            <div class="fp-amount-label">Enter Amount</div>
             <div class="fp-amount-input-row">
               <span class="fp-rupee-sign">₹</span>
               <input type="number" id="friendAmountInput" class="fp-amount-big" placeholder="0" min="1" inputmode="decimal" oninput="updateFriendPayPreview()" />
@@ -1924,16 +1978,16 @@
 
           <!-- Live Wallet Balance Bar -->
           <div id="fpBalanceBar" class="fp-balance-bar">
-            <span><i class="fa-solid fa-wallet" style="color:#34d399;margin-right:6px;"></i>আপনার ওয়ালেট ব্যালেন্স</span>
+            <span><i class="fa-solid fa-wallet" style="color:#34d399;margin-right:6px;"></i>Your Wallet Balance</span>
             <strong style="color:#34d399;font-family:'Plus Jakarta Sans',sans-serif;">₹<span id="fpModalBalance">0</span></strong>
           </div>
 
           <!-- Optional Note -->
-          <input type="text" id="friendNoteInput" class="fp-note-input" placeholder="বার্তা লিখুন (ঐচ্ছিক, যেমন: ধন্যবাদ!)" maxlength="60" />
+          <input type="text" id="friendNoteInput" class="fp-note-input" placeholder="Add a note (optional, e.g. Thanks!)" maxlength="60" />
 
           <!-- Pay CTA -->
           <button id="sendFriendBtn" class="btn fp-pay-btn" onclick="sendFriendPayment()">
-            <i class="fa-solid fa-lock"></i> পেমেন্ট করুন
+            <i class="fa-solid fa-lock"></i> Pay Securely
           </button>
 
           <!-- Recent Friend Transfers History -->
@@ -1955,20 +2009,20 @@
           </div>
         </div>
 
-        <div class="fp-done-title">পেমেন্ট সফল হয়েছে!</div>
+        <div class="fp-done-title">Payment Successful!</div>
         <div class="fp-done-amount">₹<span id="fpDoneAmount">0</span></div>
 
         <div class="fp-receipt-card">
           <div class="fp-receipt-row">
-            <span>প্রাপক (Paid To)</span>
+            <span>Paid To</span>
             <strong id="fpDoneName">---</strong>
           </div>
           <div class="fp-receipt-row">
-            <span>ইমেইল আইডি</span>
+            <span>Email ID</span>
             <strong id="fpDoneEmail" style="color:#38bdf8;">---</strong>
           </div>
           <div id="fpDoneNoteRow" class="fp-receipt-row hidden">
-            <span>বার্তা</span>
+            <span>Note</span>
             <strong id="fpDoneNote">---</strong>
           </div>
           <div class="fp-receipt-row">
@@ -1976,13 +2030,13 @@
             <strong id="fpDoneTxId" style="font-family:monospace;color:#34d399;">---</strong>
           </div>
           <div class="fp-receipt-row">
-            <span>সময়</span>
+            <span>Date & Time</span>
             <strong id="fpDoneTime">---</strong>
           </div>
         </div>
 
         <button class="btn btn-primary" style="position:relative;z-index:2;" onclick="closeFriendPayModal()">
-          <i class="fa-solid fa-check"></i> সম্পন্ন (Done)
+          <i class="fa-solid fa-check"></i> Done
         </button>
       </div>
 
@@ -1993,14 +2047,14 @@
   <div id="editNameModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>নাম পরিবর্তন করুন</h3>
+        <h3>Edit Display Name</h3>
         <button class="close-btn" onclick="closeModal('editNameModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="form-group">
-        <label>নতুন নাম</label>
-        <input type="text" id="editNameInput" class="input-box" placeholder="আপনার নাম লিখুন" />
+        <label>New Name</label>
+        <input type="text" id="editNameInput" class="input-box" placeholder="Enter your name" />
       </div>
-      <button class="btn btn-primary" onclick="saveProfileName()">সেভ করুন</button>
+      <button class="btn btn-primary" onclick="saveProfileName()">Save Changes</button>
     </div>
   </div>
 
@@ -2008,7 +2062,7 @@
   <div id="infoModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="infoModalTitle">তথ্য</h3>
+        <h3 id="infoModalTitle">Information</h3>
         <button class="close-btn" onclick="closeModal('infoModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div id="infoModalBody" style="font-size:14px;color:#cbd5e1;line-height:1.7;"></div>
@@ -2019,19 +2073,19 @@
   <div id="deleteAccountModal" class="modal-overlay hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 style="color:#f87171;"><i class="fa-solid fa-triangle-exclamation"></i> একাউন্ট ডিলিট</h3>
+        <h3 style="color:#f87171;"><i class="fa-solid fa-triangle-exclamation"></i> Delete Account</h3>
         <button class="close-btn" onclick="closeModal('deleteAccountModal')"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p style="font-size:14px;color:#cbd5e1;line-height:1.6;margin-bottom:14px;">
-        আপনি কি নিশ্চিতভাবে আপনার <b>Earn Task</b> একাউন্টটি স্থায়ীভাবে ডিলিট করতে চান? আপনার ওয়ালেট ব্যালেন্স ও সাবস্ক্রিপশন ডেটা আর ফিরে পাওয়া যাবে না।
+        Are you sure you want to permanently delete your <b>Earn Task</b> account? Your wallet balance and subscription data cannot be recovered.
       </p>
       <div class="form-group">
-        <label>নিরাপত্তার জন্য আপনার পাসওয়ার্ড লিখুন</label>
-        <input type="password" id="deleteConfirmPass" class="input-box" placeholder="পাসওয়ার্ড লিখুন" />
+        <label>Enter your password to confirm</label>
+        <input type="password" id="deleteConfirmPass" class="input-box" placeholder="Enter password" />
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <button class="btn btn-ghost" onclick="closeModal('deleteAccountModal')">বাতিল</button>
-        <button id="confirmDeleteAccBtn" class="btn btn-danger" onclick="deleteUserAccount()">ডিলিট করুন</button>
+        <button class="btn btn-ghost" onclick="closeModal('deleteAccountModal')">Cancel</button>
+        <button id="confirmDeleteAccBtn" class="btn btn-danger" onclick="deleteUserAccount()">Delete</button>
       </div>
     </div>
   </div>
@@ -2042,70 +2096,70 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
         <div>
           <span class="badge badge-purple"><i class="fa-solid fa-shield-halved"></i> ADMIN PANEL</span>
-          <h2 style="font-size:20px;margin-top:4px;">Earn Task কন্ট্রোল</h2>
+          <h2 style="font-size:20px;margin-top:4px;">Earn Task Control</h2>
         </div>
         <button class="btn btn-ghost btn-sm" onclick="closeAdminPanel()">
-          <i class="fa-solid fa-arrow-left"></i> ফিরে যান
+          <i class="fa-solid fa-arrow-left"></i> Back
         </button>
       </div>
 
       <div class="admin-nav">
-        <button class="active" data-atab="tasks" onclick="switchAdminTab('tasks')">টাস্ক</button>
-        <button data-atab="withdrawals" onclick="switchAdminTab('withdrawals')">উইথড্র</button>
-        <button data-atab="subs" onclick="switchAdminTab('subs')">সাবস্ক্রিপশন</button>
-        <button data-atab="settings" onclick="switchAdminTab('settings')">সেটিংস</button>
+        <button class="active" data-atab="tasks" onclick="switchAdminTab('tasks')">Tasks</button>
+        <button data-atab="withdrawals" onclick="switchAdminTab('withdrawals')">Withdrawals</button>
+        <button data-atab="subs" onclick="switchAdminTab('subs')">Subscriptions</button>
+        <button data-atab="settings" onclick="switchAdminTab('settings')">Settings</button>
       </div>
 
       <!-- ADMIN TAB 1: TASKS -->
       <div id="admin-tab-tasks">
         <div class="card">
-          <h3 style="margin-bottom:12px;font-size:16px;"><i class="fa-solid fa-plus-circle" style="color:var(--primary);"></i> নতুন টাস্ক আপলোড করুন</h3>
+          <h3 style="margin-bottom:12px;font-size:16px;"><i class="fa-solid fa-plus-circle" style="color:var(--primary);"></i> Upload New Task</h3>
           <div class="form-group">
-            <label>টাস্কের নাম (Title)</label>
-            <input type="text" id="adminTaskTitle" class="input-box" placeholder="যেমন: অ্যাপ ইনস্টল ও রেজিস্টার করুন" />
+            <label>Task Title</label>
+            <input type="text" id="adminTaskTitle" class="input-box" placeholder="e.g. Install app and register" />
           </div>
           <div class="form-group">
-            <label>রিওয়ার্ড / অফার ব্যাজ (যেমন: ₹50 ইনকাম)</label>
-            <input type="text" id="adminTaskReward" class="input-box" placeholder="₹50 / প্রতিদিন ₹500" />
+            <label>Reward / Offer Badge (e.g. Earn ₹50)</label>
+            <input type="text" id="adminTaskReward" class="input-box" placeholder="₹50 / Earn ₹500 daily" />
           </div>
           <div class="form-group">
-            <label>কিভাবে কমপ্লিট করতে হবে (বিস্তারিত)</label>
-            <textarea id="adminTaskDesc" class="input-box" placeholder="ধাপ ১: Open বাটনে ক্লিক করুন&#10;ধাপ ২: রেজিস্ট্রেশন সম্পন্ন করুন..."></textarea>
+            <label>How to Complete (Instructions)</label>
+            <textarea id="adminTaskDesc" class="input-box" placeholder="Step 1: Click Open&#10;Step 2: Complete registration..."></textarea>
           </div>
           <div class="form-group">
-            <label>টাস্ক লিংক (URL)</label>
+            <label>Task Link (URL)</label>
             <input type="url" id="adminTaskUrl" class="input-box" placeholder="https://example.com/..." />
           </div>
           <div class="switch-row">
-            <span style="font-size:14px;font-weight:600;"><i class="fa-solid fa-fire" style="color:var(--gold);"></i> হোম পেজে ট্রেন্ডিং হিসেবে দেখান</span>
+            <span style="font-size:14px;font-weight:600;"><i class="fa-solid fa-fire" style="color:var(--gold);"></i> Feature as Trending on Home</span>
             <label class="switch">
               <input type="checkbox" id="adminTaskTrending" checked />
               <span class="slider"></span>
             </label>
           </div>
           <button class="btn btn-primary" onclick="adminUploadTask()">
-            <i class="fa-solid fa-cloud-arrow-up"></i> টাস্ক পাবলিশ করুন
+            <i class="fa-solid fa-cloud-arrow-up"></i> Publish Task
           </button>
         </div>
 
-        <h3 style="font-size:15px;margin:12px 0 10px;">আপলোড করা টাস্কসমূহ</h3>
+        <h3 style="font-size:15px;margin:12px 0 10px;">Published Tasks</h3>
         <div id="adminTasksList"></div>
       </div>
 
       <!-- ADMIN TAB 2: WITHDRAWALS -->
       <div id="admin-tab-withdrawals" class="hidden">
-        <h3 style="font-size:16px;margin-bottom:10px;"><i class="fa-solid fa-money-check-dollar" style="color:var(--primary);"></i> উইথড্রয়াল রিকোয়েস্টসমূহ</h3>
+        <h3 style="font-size:16px;margin-bottom:10px;"><i class="fa-solid fa-money-check-dollar" style="color:var(--primary);"></i> Withdrawal Requests</h3>
         <div id="adminWithdrawalsList"></div>
       </div>
 
       <!-- ADMIN TAB 3: SUBSCRIPTIONS & USERS -->
       <div id="admin-tab-subs" class="hidden">
-        <h3 style="font-size:16px;margin-bottom:10px;"><i class="fa-solid fa-clock" style="color:var(--gold);"></i> পেন্ডিং সাবস্ক্রিপশন রিকোয়েস্ট</h3>
+        <h3 style="font-size:16px;margin-bottom:10px;"><i class="fa-solid fa-clock" style="color:var(--gold);"></i> Pending Subscription Requests</h3>
         <div id="adminPendingSubsList" style="margin-bottom:20px;"></div>
 
-        <h3 style="font-size:16px;margin-bottom:10px;"><i class="fa-solid fa-users-gear" style="color:var(--accent);"></i> সকল ইউজার ও ম্যানুয়াল সাবস্ক্রিপশন</h3>
+        <h3 style="font-size:16px;margin-bottom:10px;"><i class="fa-solid fa-users-gear" style="color:var(--accent);"></i> All Users & Manual Subscription</h3>
         <div class="form-group">
-          <input type="text" id="adminUserSearch" class="input-box" placeholder="নাম বা ইমেইল দিয়ে খুঁজুন..." oninput="renderAdminUsers()" />
+          <input type="text" id="adminUserSearch" class="input-box" placeholder="Search by name or email..." oninput="renderAdminUsers()" />
         </div>
         <div id="adminUsersList"></div>
       </div>
@@ -2113,11 +2167,11 @@
       <!-- ADMIN TAB 4: SETTINGS & MAINTENANCE -->
       <div id="admin-tab-settings" class="hidden">
         <div class="card">
-          <h3 style="font-size:16px;margin-bottom:14px;"><i class="fa-solid fa-screwdriver-wrench" style="color:var(--gold);"></i> অ্যাপ মেইনটেনেন্স ও সেটিংস</h3>
+          <h3 style="font-size:16px;margin-bottom:14px;"><i class="fa-solid fa-screwdriver-wrench" style="color:var(--gold);"></i> App Maintenance & Settings</h3>
           <div class="switch-row">
             <div>
-              <strong style="display:block;font-size:14.5px;">অ্যাপ মেইনটেনেন্স মোড</strong>
-              <span style="font-size:12px;color:var(--muted);">অন করলে সাধারণ ইউজাররা অ্যাপে ঢুকতে পারবে না</span>
+              <strong style="display:block;font-size:14.5px;">App Maintenance Mode</strong>
+              <span style="font-size:12px;color:var(--muted);">Blocks regular users from accessing the app while enabled</span>
             </div>
             <label class="switch">
               <input type="checkbox" id="adminMaintToggle" />
@@ -2126,17 +2180,17 @@
           </div>
 
           <div class="form-group">
-            <label>মেইনটেনেন্স মেসেজ</label>
-            <textarea id="adminMaintMsg" class="input-box" placeholder="অ্যাপ আপডেটের কাজ চলছে..."></textarea>
+            <label>Maintenance Message</label>
+            <textarea id="adminMaintMsg" class="input-box" placeholder="App update is currently in progress..."></textarea>
           </div>
 
           <div class="form-group">
-            <label>ডেইলি লগইন রিওয়ার্ড (₹)</label>
+            <label>Daily Login Reward (₹)</label>
             <input type="number" id="adminDailyRewardInput" class="input-box" value="1" min="0" step="0.5" />
           </div>
 
           <button class="btn btn-purple" onclick="adminSaveSettings()">
-            <i class="fa-solid fa-floppy-disk"></i> সেটিংস সেভ করুন
+            <i class="fa-solid fa-floppy-disk"></i> Save Settings
           </button>
         </div>
       </div>
@@ -2232,7 +2286,7 @@
       localStorage.setItem("earntask_sound", soundEnabled ? "on" : "off");
       updateSoundIcon();
       if (soundEnabled) SoundFX.click();
-      showToast(soundEnabled ? "সাউন্ড চালু করা হয়েছে" : "সাউন্ড মিউট করা হয়েছে");
+      showToast(soundEnabled ? "Sound enabled" : "Sound muted");
     }
 
     /* ============================================================
@@ -2241,7 +2295,7 @@
     let currentUser = null;
     let currentUserData = null;
     let authMode = "login";
-    let appSettings = { maintenance: false, maintenanceMessage: "অ্যাপ মেইনটেনেন্স চলছে। কিছুক্ষণ পর আবার চেষ্টা করুন।", dailyRewardAmount: 1 };
+    let appSettings = { maintenance: false, maintenanceMessage: "App is under maintenance. Please try again later.", dailyRewardAmount: 1 };
     let allTasksCache = [];
     let allUsersCache = [];
     let unsubUserDoc = null;
@@ -2294,7 +2348,7 @@
       SoundFX.success();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast("কপি হয়েছে: " + text, "success");
+          showToast("Copied: " + text, "success");
         }).catch(() => fallbackCopy(text));
       } else {
         fallbackCopy(text);
@@ -2310,9 +2364,9 @@
       ta.select();
       try {
         document.execCommand("copy");
-        showToast("কপি হয়েছে: " + text, "success");
+        showToast("Copied: " + text, "success");
       } catch (e) {
-        showToast("কপি করা যায়নি, ম্যানুয়ালি কপি করুন", "error");
+        showToast("Could not copy. Please copy manually.", "error");
       }
       document.body.removeChild(ta);
     }
@@ -2320,8 +2374,8 @@
     function formatDate(ms) {
       if (!ms) return "---";
       const d = new Date(ms);
-      return d.toLocaleDateString("bn-BD", { day: "numeric", month: "short", year: "numeric" }) +
-        " • " + d.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" });
+      return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) +
+        " • " + d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
     }
 
     function getAvatarUrl(name, photoURL) {
@@ -2331,11 +2385,13 @@
 
     function openExternalUrl(url) {
       SoundFX.click();
-      if (!url) return showToast("লিংক পাওয়া যায়নি", "error");
+      if (!url) return showToast("Link not found", "error");
       let finalUrl = url.trim();
+      if (/^(javascript|data|vbscript|file):/i.test(finalUrl)) {
+        return showToast("Unsafe link blocked", "error");
+      }
       if (!/^https?:\/\//i.test(finalUrl)) finalUrl = "https://" + finalUrl;
-      const win = window.open(finalUrl, "_blank", "noopener,noreferrer");
-      if (!win) window.location.href = finalUrl;
+      window.location.href = finalUrl;
     }
 
     function closeModal(id) {
@@ -2373,7 +2429,7 @@
       }
       document.getElementById("dailyRewardVal").textContent = appSettings.dailyRewardAmount || 1;
       document.getElementById("maintenanceMsgText").textContent =
-        appSettings.maintenanceMessage || "অ্যাপ মেইনটেনেন্স চলছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।";
+        appSettings.maintenanceMessage || "App is under maintenance. Please try again later.";
       evaluateAppGate();
     }, () => {});
 
@@ -2387,8 +2443,8 @@
       document.getElementById("tabSignupBtn").classList.toggle("active", mode === "signup");
       document.getElementById("signupNameGroup").classList.toggle("hidden", mode === "login");
       document.getElementById("authSubmitBtn").innerHTML = mode === "login"
-        ? '<i class="fa-solid fa-right-to-bracket"></i> লগইন করুন'
-        : '<i class="fa-solid fa-user-plus"></i> একাউন্ট তৈরি করুন';
+        ? '<i class="fa-solid fa-right-to-bracket"></i> Login'
+        : '<i class="fa-solid fa-user-plus"></i> Create Account';
     }
 
     async function handleAuthSubmit() {
@@ -2400,19 +2456,19 @@
 
       if (!email || !password) {
         SoundFX.error();
-        return showToast("ইমেইল এবং পাসওয়ার্ড দিন", "error");
+        return showToast("Please enter email and password", "error");
       }
       if (authMode === "signup" && !name) {
         SoundFX.error();
-        return showToast("আপনার নাম লিখুন", "error");
+        return showToast("Please enter your full name", "error");
       }
       if (password.length < 6) {
         SoundFX.error();
-        return showToast("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে", "error");
+        return showToast("Password must be at least 6 characters", "error");
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> অপেক্ষা করুন...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Please wait...';
 
       try {
         if (authMode === "signup") {
@@ -2429,18 +2485,18 @@
             createdAtMs: Date.now()
           });
           SoundFX.success();
-          showToast("একাউন্ট তৈরি হয়েছে!", "success");
+          showToast("Account created successfully!", "success");
         } else {
           await auth.signInWithEmailAndPassword(email, password);
           SoundFX.success();
-          showToast("সফলভাবে লগইন হয়েছে!", "success");
+          showToast("Logged in successfully!", "success");
         }
       } catch (err) {
         SoundFX.error();
-        let msg = "লগইন ব্যর্থ হয়েছে। তথ্য যাচাই করুন।";
-        if (err.code === "auth/email-already-in-use") msg = "এই ইমেইল দিয়ে ইতিমধ্যেই একাউন্ট আছে।";
-        else if (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") msg = "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।";
-        else if (err.code === "auth/user-not-found") msg = "এই ইমেইলে কোনো একাউন্ট পাওয়া যায়নি।";
+        let msg = "Authentication failed. Please check your details.";
+        if (err.code === "auth/email-already-in-use") msg = "This email is already registered.";
+        else if (err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") msg = "Invalid email or password.";
+        else if (err.code === "auth/user-not-found") msg = "No account found with this email.";
         showToast(msg, "error");
       } finally {
         btn.disabled = false;
@@ -2615,11 +2671,11 @@
 
       if (!utr || utr.length < 6) {
         SoundFX.error();
-        return showToast("সঠিক Transaction ID / UTR নাম্বার দিন", "error");
+        return showToast("Please enter a valid Transaction ID / UTR", "error");
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> জমা হচ্ছে...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
 
       try {
         let screenshotUrl = "";
@@ -2645,21 +2701,26 @@
 
         SoundFX.success();
         closeModal("subPaymentModal");
-        showToast("রিকোয়েস্ট জমা হয়েছে! ১ ঘণ্টার মধ্যে অ্যাপ্রুভ হবে।", "success");
+        showToast("Request submitted! Approval takes up to 1 hour.", "success");
       } catch (err) {
         SoundFX.error();
-        showToast("সাবমিট করতে সমস্যা হয়েছে, আবার চেষ্টা করুন", "error");
+        showToast("Submission failed. Please try again.", "error");
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-check-double"></i> পেমেন্ট কনফার্ম করুন';
+        btn.innerHTML = '<i class="fa-solid fa-check-double"></i> Confirm Payment';
       }
     }
 
     /* ============================================================
        7. NAVIGATION & RENDERING USER UI
        ============================================================ */
-    function switchTab(tabName) {
-      SoundFX.click();
+    let currentActiveTab = "home";
+    let lastBackPressTime = 0;
+
+    function switchTab(tabName, silent = false) {
+      if (!silent) SoundFX.click();
+      currentActiveTab = tabName;
+      lastBackPressTime = 0;
       ["home", "task", "leaderboard", "wallet", "profile"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
       });
@@ -2669,6 +2730,73 @@
       document.getElementById("profileMenuDropdown").classList.add("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    // Smart App Back Handler (Called by Sketchware Pro onBackPressed)
+    window.handleAppBack = function () {
+      const isVisible = id => {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.classList.contains("hidden"));
+      };
+
+      const mainVisible = isVisible("mainApp");
+
+      // 1. If Admin Panel is open -> close it and return to Home
+      if (isVisible("adminPanelModal")) {
+        closeAdminPanel();
+        if (mainVisible && currentActiveTab !== "home") {
+          switchTab("home", true);
+        }
+        lastBackPressTime = 0;
+        return "HANDLED";
+      }
+
+      // 2. If any Popup / Modal / Profile Menu is open -> close it and go to Home
+      const modalIds = [
+        "friendPayModal",
+        "withdrawModal",
+        "subPaymentModal",
+        "editNameModal",
+        "infoModal",
+        "deleteAccountModal"
+      ];
+      let closedAny = false;
+      modalIds.forEach(id => {
+        if (isVisible(id)) {
+          document.getElementById(id).classList.add("hidden");
+          closedAny = true;
+        }
+      });
+      if (isVisible("profileMenuDropdown")) {
+        document.getElementById("profileMenuDropdown").classList.add("hidden");
+        closedAny = true;
+      }
+
+      if (closedAny) {
+        SoundFX.click();
+        if (mainVisible && currentActiveTab !== "home") {
+          switchTab("home", true);
+        }
+        lastBackPressTime = 0;
+        return "HANDLED";
+      }
+
+      // 3. If inside Main App on any tab other than Home -> 1 back brings directly to Home
+      if (mainVisible && currentActiveTab !== "home") {
+        switchTab("home");
+        return "HANDLED";
+      }
+
+      // 4. Already on Home (or Auth / Subscription screen) -> Double Back within 2s to exit
+      const now = Date.now();
+      if (now - lastBackPressTime < 2000) {
+        lastBackPressTime = 0;
+        return "EXIT_APP";
+      }
+      lastBackPressTime = now;
+      SoundFX.click();
+      showToast("Press back again to exit", "info");
+      return "WAIT_EXIT";
+    };
 
     function renderUserUI() {
       if (!currentUserData) return;
@@ -2693,14 +2821,14 @@
       const badgeWrap = document.getElementById("profileSubBadgeWrap");
       const expiryEl = document.getElementById("profileSubExpiry");
       if (isAdmin(currentUser)) {
-        badgeWrap.innerHTML = '<span class="badge badge-purple"><i class="fa-solid fa-shield-halved"></i> অ্যাডমিন একাউন্ট (লাইফটাইম)</span>';
-        expiryEl.textContent = "ফুল অ্যাডমিন অ্যাক্সেস সক্রিয় আছে";
+        badgeWrap.innerHTML = '<span class="badge badge-purple"><i class="fa-solid fa-shield-halved"></i> Admin Account (Lifetime)</span>';
+        expiryEl.textContent = "Full admin access active";
       } else if (hasActiveSubscription()) {
         const daysLeft = Math.max(1, Math.ceil((currentUserData.subscription.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)));
-        badgeWrap.innerHTML = `<span class="badge badge-green"><i class="fa-solid fa-crown"></i> প্রিমিয়াম সক্রিয় (${daysLeft} দিন বাকি)</span>`;
-        expiryEl.textContent = "মেয়াদ শেষ: " + formatDate(currentUserData.subscription.expiresAt);
+        badgeWrap.innerHTML = `<span class="badge badge-green"><i class="fa-solid fa-crown"></i> Premium Active (${daysLeft}d left)</span>`;
+        expiryEl.textContent = "Expires on: " + formatDate(currentUserData.subscription.expiresAt);
       } else {
-        badgeWrap.innerHTML = '<span class="badge badge-red"><i class="fa-solid fa-circle-xmark"></i> নিষ্ক্রিয় সাবস্ক্রিপশন</span>';
+        badgeWrap.innerHTML = '<span class="badge badge-red"><i class="fa-solid fa-circle-xmark"></i> Inactive Subscription</span>';
         expiryEl.textContent = "";
       }
 
@@ -2712,12 +2840,12 @@
       if (diff < 24 * 60 * 60 * 1000) {
         const hrsLeft = Math.ceil((24 * 60 * 60 * 1000 - diff) / (60 * 60 * 1000));
         claimBtn.disabled = true;
-        claimBtn.innerHTML = '<i class="fa-solid fa-check"></i> নেওয়া হয়েছে';
-        claimStatus.textContent = `পরবর্তী রিওয়ার্ড পাওয়া যাবে প্রায় ${hrsLeft} ঘণ্টা পর`;
+        claimBtn.innerHTML = '<i class="fa-solid fa-check"></i> Claimed';
+        claimStatus.textContent = `Next reward available in about ${hrsLeft}h`;
       } else {
         claimBtn.disabled = false;
-        claimBtn.innerHTML = '<i class="fa-solid fa-coins"></i> ক্লাইম';
-        claimStatus.textContent = "লিডারবোর্ডে এগিয়ে থাকতে প্রতিদিন লগইন রিওয়ার্ড নিন!";
+        claimBtn.innerHTML = '<i class="fa-solid fa-coins"></i> Claim';
+        claimStatus.textContent = "Claim your daily login bonus to climb the leaderboard!";
       }
     }
 
@@ -2725,7 +2853,7 @@
       const reward = Number(appSettings.dailyRewardAmount || 1);
       const lastClaim = currentUserData.lastLoginClaim || 0;
       if (Date.now() - lastClaim < 24 * 60 * 60 * 1000) {
-        return showToast("আজকের রিওয়ার্ড ইতিমধ্যেই নেওয়া হয়েছে", "info");
+        return showToast("Today's reward has already been claimed", "info");
       }
       try {
         await db.collection("users").doc(currentUser.uid).update({
@@ -2734,10 +2862,10 @@
           lastLoginClaim: Date.now()
         });
         SoundFX.coin();
-        showToast(`অভিনন্দন! ₹${reward} ডেইলি লগইন রিওয়ার্ড যোগ হয়েছে`, "success");
+        showToast(`Congrats! ₹${reward} daily login reward added`, "success");
       } catch (e) {
         SoundFX.error();
-        showToast("ক্লাইম করতে সমস্যা হয়েছে", "error");
+        showToast("Failed to claim reward", "error");
       }
     }
 
@@ -2746,12 +2874,12 @@
        ============================================================ */
     function renderTasks() {
       const trending = allTasksCache.filter(t => t.isTrending);
-      document.getElementById("trendingCountBadge").textContent = `${trending.length} টি`;
-      document.getElementById("allTasksCountBadge").textContent = `${allTasksCache.length} টি টাস্ক`;
+      document.getElementById("trendingCountBadge").textContent = `${trending.length} Tasks`;
+      document.getElementById("allTasksCountBadge").textContent = `${allTasksCache.length} Tasks`;
 
       const trendEl = document.getElementById("trendingTasksList");
       if (trending.length === 0) {
-        trendEl.innerHTML = `<div class="empty-state"><i class="fa-solid fa-fire"></i><p>এই মুহূর্তে কোনো ট্রেন্ডিং টাস্ক নেই।</p></div>`;
+        trendEl.innerHTML = `<div class="empty-state"><i class="fa-solid fa-fire"></i><p>No trending tasks right now.</p></div>`;
       } else {
         trendEl.innerHTML = trending.map((t, i) => `
           <div class="task-card trending">
@@ -2759,7 +2887,7 @@
               <div class="task-num" style="background:linear-gradient(135deg,#f59e0b,#ea580c);">#${i + 1}</div>
               <div class="task-info">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
-                  <span class="badge badge-gold"><i class="fa-solid fa-fire"></i> ট্রেন্ডিং</span>
+                  <span class="badge badge-gold"><i class="fa-solid fa-fire"></i> Trending</span>
                   ${t.reward ? `<span class="badge badge-green">${escapeHtml(t.reward)}</span>` : ""}
                 </div>
                 <div class="task-title">${escapeHtml(t.title)}</div>
@@ -2768,14 +2896,14 @@
                 Open <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </button>
             </div>
-            ${t.description ? `<div class="task-desc"><b style="color:#34d399;font-size:12px;display:block;margin-bottom:3px;">কাজের নিয়ম:</b>${escapeHtml(t.description)}</div>` : ""}
+            ${t.description ? `<div class="task-desc"><b style="color:#34d399;font-size:12px;display:block;margin-bottom:3px;">Instructions:</b>${escapeHtml(t.description)}</div>` : ""}
           </div>
         `).join("");
       }
 
       const allEl = document.getElementById("allTasksList");
       if (allTasksCache.length === 0) {
-        allEl.innerHTML = `<div class="empty-state"><i class="fa-solid fa-clipboard-list"></i><p>এখনও কোনো টাস্ক আপলোড করা হয়নি।</p></div>`;
+        allEl.innerHTML = `<div class="empty-state"><i class="fa-solid fa-clipboard-list"></i><p>No tasks uploaded yet.</p></div>`;
       } else {
         allEl.innerHTML = allTasksCache.map((t, idx) => `
           <div class="task-card">
@@ -2789,7 +2917,7 @@
                 Open <i class="fa-solid fa-up-right-from-square"></i>
               </button>
             </div>
-            ${t.description ? `<div class="task-desc"><b style="color:#38bdf8;font-size:12px;display:block;margin-bottom:3px;">কিভাবে কমপ্লিট করবেন:</b>${escapeHtml(t.description)}</div>` : ""}
+            ${t.description ? `<div class="task-desc"><b style="color:#38bdf8;font-size:12px;display:block;margin-bottom:3px;">How to Complete:</b>${escapeHtml(t.description)}</div>` : ""}
           </div>
         `).join("");
       }
@@ -2808,7 +2936,7 @@
 
       if (!users.length) {
         podiumEl.innerHTML = "";
-        listEl.innerHTML = '<div class="empty-state"><p>কোনো ইউজার পাওয়া যায়নি।</p></div>';
+        listEl.innerHTML = '<div class="empty-state"><p>No users found.</p></div>';
         return;
       }
 
@@ -2823,7 +2951,7 @@
             <img class="podium-avatar" src="${getAvatarUrl(u.name, u.photoURL)}" alt="" />
             <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name)}</div>
             <div style="font-size:14px;font-weight:800;color:#34d399;margin-top:3px;">₹${Number(u.balance || 0).toFixed(0)}</div>
-            <div style="font-size:11px;color:var(--muted);">${u.loginRewardsCount || 0} ক্লাইম • #${r}</div>
+            <div style="font-size:11px;color:var(--muted);">${u.loginRewardsCount || 0} claims • #${r}</div>
           </div>
         `;
       }).join("");
@@ -2837,9 +2965,9 @@
             <img class="leader-avatar" src="${getAvatarUrl(u.name, u.photoURL)}" alt="" />
             <div style="flex:1;min-width:0;">
               <div style="font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                ${escapeHtml(u.name)} ${isMe ? '<span class="badge badge-green" style="font-size:10px;">আপনি</span>' : ""}
+                ${escapeHtml(u.name)} ${isMe ? '<span class="badge badge-green" style="font-size:10px;">You</span>' : ""}
               </div>
-              <div style="font-size:12px;color:var(--muted);">লগইন রিওয়ার্ড ক্লাইম: ${u.loginRewardsCount || 0} বার</div>
+              <div style="font-size:12px;color:var(--muted);">Login rewards claimed: ${u.loginRewardsCount || 0}</div>
             </div>
             <div style="font-weight:800;color:#34d399;font-size:15px;">₹${Number(u.balance || 0).toFixed(0)}</div>
           </div>
@@ -2864,19 +2992,19 @@
 
       if (!upiId || !upiId.includes("@")) {
         SoundFX.error();
-        return showToast("সঠিক UPI আইডি লিখুন (যেমন: name@ybl)", "error");
+        return showToast("Please enter a valid UPI ID (e.g. name@ybl)", "error");
       }
       if (!amount || amount < 1) {
         SoundFX.error();
-        return showToast("সঠিক টাকার পরিমাণ লিখুন", "error");
+        return showToast("Please enter a valid amount", "error");
       }
       if (amount > Number(currentUserData.balance || 0)) {
         SoundFX.error();
-        return showToast("আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!", "error");
+        return showToast("Insufficient wallet balance!", "error");
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> প্রসেসিং...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
 
       try {
         const userRef = db.collection("users").doc(currentUser.uid);
@@ -2899,28 +3027,28 @@
 
         SoundFX.success();
         closeModal("withdrawModal");
-        showToast("উইথড্র রিকোয়েস্ট অ্যাডমিনের কাছে পাঠানো হয়েছে!", "success");
+        showToast("Withdrawal request sent to admin!", "success");
       } catch (e) {
         SoundFX.error();
-        showToast(e.message === "INSUFFICIENT" ? "পর্যাপ্ত ব্যালেন্স নেই!" : "উইথড্র ব্যর্থ হয়েছে", "error");
+        showToast(e.message === "INSUFFICIENT" ? "Insufficient balance!" : "Withdrawal failed", "error");
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> উইথড্র রিকোয়েস্ট পাঠান';
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Withdrawal Request';
       }
     }
 
     function renderWithdrawHistory(list) {
       const el = document.getElementById("withdrawHistoryList");
       if (!list.length) {
-        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-receipt"></i><p>এখনও কোনো উইথড্রয়াল হিস্ট্রি নেই।</p></div>`;
+        el.innerHTML = `<div class="empty-state"><i class="fa-solid fa-receipt"></i><p>No withdrawal history yet.</p></div>`;
         return;
       }
       el.innerHTML = list.map(w => {
-        let statusBadge = '<span class="badge badge-gold"><i class="fa-solid fa-clock"></i> পেন্ডিং</span>';
+        let statusBadge = '<span class="badge badge-gold"><i class="fa-solid fa-clock"></i> Pending</span>';
         if (w.status === "paid") {
-          statusBadge = '<span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> পেড (Paid)</span>';
+          statusBadge = '<span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> Paid</span>';
         } else if (w.status === "failed") {
-          statusBadge = '<span class="badge badge-red"><i class="fa-solid fa-rotate-left"></i> ফেল / রিফান্ড</span>';
+          statusBadge = '<span class="badge badge-red"><i class="fa-solid fa-rotate-left"></i> Failed / Refunded</span>';
         }
         return `
           <div class="history-item">
@@ -2949,15 +3077,15 @@
     async function uploadProfilePhoto(input) {
       if (!input.files || !input.files[0]) return;
       const file = input.files[0];
-      showToast("ছবি আপলোড হচ্ছে...", "info");
+      showToast("Uploading photo...", "info");
       try {
         const url = await uploadToCloudinary(file);
         await db.collection("users").doc(currentUser.uid).update({ photoURL: url });
         SoundFX.success();
-        showToast("প্রোফাইল ছবি আপডেট হয়েছে!", "success");
+        showToast("Profile photo updated!", "success");
       } catch (e) {
         SoundFX.error();
-        showToast("ছবি আপলোড ব্যর্থ হয়েছে", "error");
+        showToast("Photo upload failed", "error");
       }
     }
 
@@ -2969,15 +3097,15 @@
 
     async function saveProfileName() {
       const newName = document.getElementById("editNameInput").value.trim();
-      if (!newName) return showToast("সঠিক নাম লিখুন", "error");
+      if (!newName) return showToast("Please enter a valid name", "error");
       try {
         await db.collection("users").doc(currentUser.uid).update({ name: newName });
         SoundFX.success();
         closeModal("editNameModal");
-        showToast("নাম পরিবর্তন হয়েছে", "success");
+        showToast("Display name updated", "success");
       } catch (e) {
         SoundFX.error();
-        showToast("আপডেট করা যায়নি", "error");
+        showToast("Update failed", "error");
       }
     }
 
@@ -3032,8 +3160,8 @@
       const btn = document.getElementById("sendFriendBtn");
       if (btn && !btn.disabled) {
         btn.innerHTML = amount > 0
-          ? `<i class="fa-solid fa-lock"></i> পেমেন্ট করুন ₹${amount}`
-          : `<i class="fa-solid fa-lock"></i> পেমেন্ট করুন`;
+          ? `<i class="fa-solid fa-lock"></i> Pay ₹${amount}`
+          : `<i class="fa-solid fa-lock"></i> Pay Securely`;
       }
     }
 
@@ -3091,29 +3219,29 @@
 
       if (!targetEmail || !targetEmail.includes("@")) {
         SoundFX.error();
-        return showToast("বন্ধুর সঠিক ইমেইল দিন", "error");
+        return showToast("Please enter a valid friend email", "error");
       }
       if (targetEmail === (currentUserData.email || "").toLowerCase()) {
         SoundFX.error();
-        return showToast("নিজের একাউন্টে টাকা পাঠানো যাবে না", "error");
+        return showToast("You cannot send money to your own account", "error");
       }
       if (!amount || amount < 1) {
         SoundFX.error();
-        return showToast("কমপক্ষে ₹1 পাঠাতে হবে", "error");
+        return showToast("Minimum transfer amount is ₹1", "error");
       }
       if (amount > Number(currentUserData.balance || 0)) {
         SoundFX.error();
-        return showToast("ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!", "error");
+        return showToast("Insufficient wallet balance!", "error");
       }
 
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> পেমেন্ট প্রসেস হচ্ছে...';
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing payment...';
 
       try {
         const q = await db.collection("users").where("email", "==", targetEmail).limit(1).get();
         if (q.empty) {
           SoundFX.error();
-          return showToast("এই ইমেইলে কোনো বন্ধু খুঁজে পাওয়া যায়নি!", "error");
+          return showToast("No user found with this email!", "error");
         }
         const friendDoc = q.docs[0];
         const friendData = friendDoc.data();
@@ -3158,7 +3286,7 @@
         });
       } catch (e) {
         SoundFX.error();
-        showToast(e.message === "INSUFFICIENT" ? "পর্যাপ্ত ব্যালেন্স নেই!" : "ট্রান্সফার ব্যর্থ হয়েছে", "error");
+        showToast(e.message === "INSUFFICIENT" ? "Insufficient balance!" : "Transfer failed", "error");
       } finally {
         btn.disabled = false;
         updateFriendPayPreview();
@@ -3175,7 +3303,7 @@
         el.innerHTML = "";
         return;
       }
-      el.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;display:flex;justify-content:space-between;"><span>সাম্প্রতিক ফ্রেন্ড লেনদেন</span><span style="font-size:11px;color:#a78bfa;">ট্যাপ করে ইমেইল নিন</span></div>` +
+      el.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;display:flex;justify-content:space-between;"><span>Recent Friend Transfers</span><span style="font-size:11px;color:#a78bfa;">Tap to auto-fill</span></div>` +
         combined.map(tx => {
           const isSent = tx.type === "sent";
           const peerEmail = isSent ? tx.toEmail : tx.fromEmail;
@@ -3183,7 +3311,7 @@
           return `
             <div onclick="fillFriendEmail('${escapeHtml(peerEmail)}')" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;margin-bottom:6px;font-size:13px;">
               <div style="min-width:0;">
-                <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isSent ? "পাঠানো হয়েছে: " : "পাওয়া গেছে: "}${escapeHtml(peerName)}</div>
+                <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isSent ? "Sent to: " : "Received from: "}${escapeHtml(peerName)}</div>
                 <div style="font-size:11px;color:var(--muted);">${formatDate(tx.createdAtMs)}</div>
               </div>
               <div style="font-weight:800;white-space:nowrap;margin-left:8px;color:${isSent ? "#f87171" : "#34d399"};">${isSent ? "-" : "+"}₹${tx.amount}</div>
@@ -3197,21 +3325,21 @@
       const title = document.getElementById("infoModalTitle");
       const body = document.getElementById("infoModalBody");
       if (type === "privacy") {
-        title.innerHTML = '<i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i> প্রাইভেসি পলিসি';
+        title.innerHTML = '<i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i> Privacy Policy';
         body.innerHTML = `
-          <p><b>Earn Task</b> আপনার ব্যক্তিগত তথ্যের গোপনীয়তাকে সর্বোচ্চ গুরুত্ব দেয়।</p><br>
-          <p>১. আমরা শুধুমাত্র আপনার নাম, ইমেইল, প্রোফাইল ছবি এবং উইথড্রয়ালের জন্য UPI আইডি সংরক্ষণ করি।</p>
-          <p>২. আপনার ডেটা কোনো তৃতীয় পক্ষের সাথে শেয়ার বা বিক্রি করা হয় না।</p>
-          <p>৩. ভুয়া Transaction ID বা একাধিক ফেক একাউন্ট তৈরি করলে সাবস্ক্রিপশন বাতিল করা হতে পারে।</p>
-          <p>৪. যেকোনো সময় আপনি প্রোফাইল মেনু থেকে আপনার একাউন্ট স্থায়ীভাবে ডিলিট করতে পারবেন।</p>
+          <p><b>Earn Task</b> respects and protects your personal privacy.</p><br>
+          <p>1. We only store your name, email address, profile photo, and UPI ID for withdrawals.</p>
+          <p>2. Your personal data is never sold or shared with third parties.</p>
+          <p>3. Submitting fake Transaction IDs or creating multiple fake accounts may result in subscription cancellation.</p>
+          <p>4. You can permanently delete your account anytime from the profile menu.</p>
         `;
       } else {
-        title.innerHTML = '<i class="fa-solid fa-bolt" style="color:var(--primary);"></i> অ্যাবাউট Earn Task';
+        title.innerHTML = '<i class="fa-solid fa-bolt" style="color:var(--primary);"></i> About Earn Task';
         body.innerHTML = `
-          <p><b>Earn Task (ভার্সন 1.0)</b> হলো একটি প্রিমিয়াম টাস্ক-ভিত্তিক আর্নিং প্ল্যাটফর্ম।</p><br>
-          <p>• প্রতি সপ্তাহে মাত্র ₹10 সাবস্ক্রিপশনের মাধ্যমে অ্যাপের সমস্ত ট্রেন্ডিং টাস্ক ও ফিচার আনলক করা যায়।</p>
-          <p>• প্রতিদিন লগইন রিওয়ার্ড, লাইভ লিডারবোর্ড, ফ্রেন্ড ব্যালেন্স ট্রান্সফার এবং দ্রুত UPI উইথড্রয়াল সুবিধা রয়েছে।</p><br>
-          <p><b>সাপোর্ট হেল্পলাইন:</b> <a href="tel:8391921082" style="color:#34d399;">8391921082</a></p>
+          <p><b>Earn Task (Version 1.0)</b> is a premium task-based earning platform.</p><br>
+          <p>• Unlock all trending tasks and features with a weekly ₹10 subscription.</p>
+          <p>• Includes daily login rewards, live leaderboard rankings, instant friend wallet transfers, and fast UPI withdrawals.</p><br>
+          <p><b>Support Helpline:</b> <a href="tel:8391921082" style="color:#34d399;">8391921082</a></p>
         `;
       }
       document.getElementById("infoModal").classList.remove("hidden");
@@ -3220,7 +3348,7 @@
     function logoutUser() {
       SoundFX.click();
       appDataStarted = false;
-      auth.signOut().then(() => showToast("লগআউট হয়েছে", "info"));
+      auth.signOut().then(() => showToast("Logged out", "info"));
     }
 
     function openDeleteAccountModal() {
@@ -3232,10 +3360,10 @@
     async function deleteUserAccount() {
       const pass = document.getElementById("deleteConfirmPass").value;
       const btn = document.getElementById("confirmDeleteAccBtn");
-      if (!pass) return showToast("আপনার পাসওয়ার্ড দিন", "error");
+      if (!pass) return showToast("Please enter your password", "error");
 
       btn.disabled = true;
-      btn.textContent = "ডিলিট হচ্ছে...";
+      btn.textContent = "Deleting...";
       try {
         const cred = firebase.auth.EmailAuthProvider.credential(currentUser.email, pass);
         await currentUser.reauthenticateWithCredential(cred);
@@ -3243,13 +3371,13 @@
         await currentUser.delete();
         SoundFX.success();
         closeModal("deleteAccountModal");
-        showToast("আপনার একাউন্ট স্থায়ীভাবে ডিলিট হয়েছে", "info");
+        showToast("Your account has been permanently deleted", "info");
       } catch (e) {
         SoundFX.error();
-        showToast("পাসওয়ার্ড ভুল হয়েছে অথবা ডিলিট করা যায়নি", "error");
+        showToast("Incorrect password or deletion failed", "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "ডিলিট করুন";
+        btn.textContent = "Delete";
       }
     }
 
@@ -3293,7 +3421,7 @@
           .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
         const el = document.getElementById("adminTasksList");
         if (!tasks.length) {
-          el.innerHTML = '<p style="color:var(--muted);font-size:13px;">কোনো টাস্ক নেই।</p>';
+          el.innerHTML = '<p style="color:var(--muted);font-size:13px;">No tasks available.</p>';
           return;
         }
         el.innerHTML = tasks.map((t, i) => `
@@ -3306,9 +3434,9 @@
               <button class="btn btn-danger btn-sm" onclick="adminDeleteTask('${t.id}')"><i class="fa-solid fa-trash"></i></button>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-              <span class="badge ${t.isTrending ? "badge-gold" : "badge-cyan"}">${t.isTrending ? "ট্রেন্ডিং চালু" : "সাধারণ টাস্ক"}</span>
+              <span class="badge ${t.isTrending ? "badge-gold" : "badge-cyan"}">${t.isTrending ? "Trending ON" : "Regular Task"}</span>
               <button class="btn btn-ghost btn-sm" onclick="adminToggleTrending('${t.id}', ${!t.isTrending})">
-                ${t.isTrending ? "ট্রেন্ডিং সরান" : "ট্রেন্ডিং করুন"}
+                ${t.isTrending ? "Remove Trending" : "Make Trending"}
               </button>
             </div>
           </div>
@@ -3325,7 +3453,7 @@
           });
         const el = document.getElementById("adminWithdrawalsList");
         if (!list.length) {
-          el.innerHTML = '<div class="empty-state"><p>কোনো উইথড্রয়াল রিকোয়েস্ট নেই।</p></div>';
+          el.innerHTML = '<div class="empty-state"><p>No withdrawal requests.</p></div>';
           return;
         }
         el.innerHTML = list.map(w => `
@@ -3333,13 +3461,13 @@
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <strong style="font-size:17px;color:#34d399;">₹${w.amount}</strong>
               <span class="badge ${w.status === "paid" ? "badge-green" : w.status === "failed" ? "badge-red" : "badge-gold"}">
-                ${w.status === "paid" ? "পেড" : w.status === "failed" ? "ফেল / রিফান্ড" : "পেন্ডিং"}
+                ${w.status === "paid" ? "Paid" : w.status === "failed" ? "Failed / Refunded" : "Pending"}
               </span>
             </div>
             <div style="font-size:13.5px;font-weight:600;">${escapeHtml(w.userName)} <span style="color:var(--muted);font-weight:400;">(${escapeHtml(w.userEmail)})</span></div>
             <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.04);padding:8px 10px;border-radius:10px;margin:8px 0;">
               <span style="font-family:monospace;font-size:14px;color:#38bdf8;">${escapeHtml(w.upiId)}</span>
-              <button class="btn btn-ghost btn-sm" onclick="copyText('${escapeHtml(w.upiId)}')">কপি</button>
+              <button class="btn btn-ghost btn-sm" onclick="copyText('${escapeHtml(w.upiId)}')">Copy</button>
             </div>
             <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">${formatDate(w.createdAtMs)}</div>
             ${w.status === "pending" ? `
@@ -3362,26 +3490,26 @@
           .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
         const el = document.getElementById("adminPendingSubsList");
         if (!subs.length) {
-          el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13.5px;">কোনো পেন্ডিং সাবস্ক্রিপশন রিকোয়েস্ট নেই।</div>';
+          el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:13.5px;">No pending subscription requests.</div>';
           return;
         }
         el.innerHTML = subs.map(s => `
           <div class="card" style="border-color:rgba(245,158,11,0.4);">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong>${escapeHtml(s.userName)}</strong>
-              <span class="badge badge-gold">₹${s.amount || 10} / ১ সপ্তাহ</span>
+              <span class="badge badge-gold">₹${s.amount || 10} / 1 Week</span>
             </div>
             <div style="font-size:12.5px;color:var(--muted);margin:3px 0 8px;">${escapeHtml(s.userEmail)}</div>
             <div style="background:rgba(255,255,255,0.05);padding:8px 10px;border-radius:10px;font-size:13.5px;margin-bottom:8px;">
               UTR / Tx ID: <b style="color:#34d399;">${escapeHtml(s.utr)}</b>
             </div>
-            ${s.screenshotUrl ? `<a href="${escapeHtml(s.screenshotUrl)}" target="_blank" style="display:inline-block;margin-bottom:10px;color:#38bdf8;font-size:13px;"><i class="fa-solid fa-image"></i> পেমেন্ট স্ক্রিনশট দেখুন</a>` : ""}
+            ${s.screenshotUrl ? `<a href="${escapeHtml(s.screenshotUrl)}" target="_blank" style="display:inline-block;margin-bottom:10px;color:#38bdf8;font-size:13px;"><i class="fa-solid fa-image"></i> View Payment Screenshot</a>` : ""}
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <button class="btn btn-primary btn-sm" style="width:100%;" onclick="adminApproveSub('${s.id}', '${s.uid}')">
-                <i class="fa-solid fa-check"></i> অ্যাপ্রুভ (৭ দিন)
+                <i class="fa-solid fa-check"></i> Approve (7 Days)
               </button>
               <button class="btn btn-danger btn-sm" style="width:100%;" onclick="adminRejectSub('${s.id}', '${s.uid}')">
-                <i class="fa-solid fa-xmark"></i> রিজেক্ট
+                <i class="fa-solid fa-xmark"></i> Reject
               </button>
             </div>
           </div>
@@ -3403,7 +3531,7 @@
       );
       const el = document.getElementById("adminUsersList");
       if (!filtered.length) {
-        el.innerHTML = '<p style="color:var(--muted);font-size:13px;">কোনো ইউজার পাওয়া যায়নি।</p>';
+        el.innerHTML = '<p style="color:var(--muted);font-size:13px;">No users found.</p>';
         return;
       }
       el.innerHTML = filtered.map(u => {
@@ -3416,18 +3544,18 @@
                 <div style="font-weight:700;font-size:14.5px;">${escapeHtml(u.name)}</div>
                 <div style="font-size:12px;color:var(--muted);">${escapeHtml(u.email)}</div>
               </div>
-              <span class="badge ${isActive ? "badge-green" : "badge-red"}">${isActive ? "সক্রিয়" : "বন্ধ"}</span>
+              <span class="badge ${isActive ? "badge-green" : "badge-red"}">${isActive ? "Active" : "Inactive"}</span>
             </div>
             <div style="font-size:12px;color:#cbd5e1;margin:8px 0;">
-              ব্যালেন্স: <b style="color:#34d399;">₹${Number(u.balance || 0).toFixed(2)}</b>
-              ${isActive ? ` • মেয়াদ: ${formatDate(sub.expiresAt)}` : ""}
+              Balance: <b style="color:#34d399;">₹${Number(u.balance || 0).toFixed(2)}</b>
+              ${isActive ? ` • Expires: ${formatDate(sub.expiresAt)}` : ""}
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
               <button class="btn btn-primary btn-sm" style="width:100%;" onclick="adminManualGrantSub('${u.uid}')">
-                <i class="fa-solid fa-crown"></i> +৭ দিন দিন
+                <i class="fa-solid fa-crown"></i> +7 Days
               </button>
               <button class="btn btn-danger btn-sm" style="width:100%;" onclick="adminManualCancelSub('${u.uid}')">
-                <i class="fa-solid fa-ban"></i> বাতিল করুন
+                <i class="fa-solid fa-ban"></i> Revoke
               </button>
             </div>
           </div>
@@ -3445,7 +3573,7 @@
 
       if (!title || !url) {
         SoundFX.error();
-        return showToast("টাস্কের নাম এবং লিংক অবশ্যই দিতে হবে", "error");
+        return showToast("Task title and URL are required", "error");
       }
       try {
         await db.collection("tasks").add({
@@ -3457,10 +3585,10 @@
         document.getElementById("adminTaskReward").value = "";
         document.getElementById("adminTaskDesc").value = "";
         document.getElementById("adminTaskUrl").value = "";
-        showToast("নতুন টাস্ক পাবলিশ হয়েছে!", "success");
+        showToast("New task published!", "success");
       } catch (e) {
         SoundFX.error();
-        showToast("টাস্ক আপলোড ব্যর্থ হয়েছে", "error");
+        showToast("Failed to upload task", "error");
       }
     }
 
@@ -3468,14 +3596,14 @@
       if (!isAdmin(currentUser)) return;
       await db.collection("tasks").doc(id).delete();
       SoundFX.click();
-      showToast("টাস্ক ডিলিট করা হয়েছে", "info");
+      showToast("Task deleted", "info");
     }
 
     async function adminToggleTrending(id, state) {
       if (!isAdmin(currentUser)) return;
       await db.collection("tasks").doc(id).update({ isTrending: state });
       SoundFX.click();
-      showToast(state ? "ট্রেন্ডিংয়ে যোগ হয়েছে" : "ট্রেন্ডিং থেকে সরানো হয়েছে", "success");
+      showToast(state ? "Added to Trending" : "Removed from Trending", "success");
     }
 
     async function adminHandleWithdrawal(reqId, uid, amount, newStatus) {
@@ -3493,10 +3621,10 @@
           }
         });
         SoundFX.success();
-        showToast(newStatus === "paid" ? "পেমেন্ট Paid হিসেবে কনফার্ম হয়েছে!" : "রিজেক্ট করা হয়েছে এবং ব্যালেন্স রিফান্ড হয়েছে!", "success");
+        showToast(newStatus === "paid" ? "Payment confirmed as Paid!" : "Rejected and balance refunded!", "success");
       } catch (e) {
         SoundFX.error();
-        showToast("অ্যাকশন ব্যর্থ হয়েছে", "error");
+        showToast("Action failed", "error");
       }
     }
 
@@ -3510,10 +3638,10 @@
           "subscription.expiresAt": expiresAt
         });
         SoundFX.success();
-        showToast("সাবস্ক্রিপশন অ্যাপ্রুভ হয়েছে (৭ দিন)!", "success");
+        showToast("Subscription approved for 7 days!", "success");
       } catch (e) {
         SoundFX.error();
-        showToast("অ্যাপ্রুভ করতে সমস্যা হয়েছে", "error");
+        showToast("Failed to approve", "error");
       }
     }
 
@@ -3526,10 +3654,10 @@
           "subscription.expiresAt": 0
         });
         SoundFX.click();
-        showToast("সাবস্ক্রিপশন রিকোয়েস্ট রিজেক্ট করা হয়েছে", "info");
+        showToast("Subscription request rejected", "info");
       } catch (e) {
         SoundFX.error();
-        showToast("রিজেক্ট করা যায়নি", "error");
+        showToast("Failed to reject", "error");
       }
     }
 
@@ -3541,10 +3669,10 @@
           "subscription.expiresAt": Date.now() + WEEK_MS
         });
         SoundFX.success();
-        showToast("ইউজারকে ৭ দিনের সাবস্ক্রিপশন দেওয়া হয়েছে!", "success");
+        showToast("Granted 7-day subscription to user!", "success");
       } catch (e) {
         SoundFX.error();
-        showToast("আপডেট ব্যর্থ হয়েছে", "error");
+        showToast("Update failed", "error");
       }
     }
 
@@ -3556,10 +3684,10 @@
           "subscription.expiresAt": 0
         });
         SoundFX.click();
-        showToast("ইউজারের সাবস্ক্রিপশন বাতিল করা হয়েছে!", "info");
+        showToast("User subscription revoked!", "info");
       } catch (e) {
         SoundFX.error();
-        showToast("বাতিল করা যায়নি", "error");
+        showToast("Failed to revoke", "error");
       }
     }
 
@@ -3567,7 +3695,7 @@
       if (!isAdmin(currentUser)) return;
       const maintenance = document.getElementById("adminMaintToggle").checked;
       const maintenanceMessage = document.getElementById("adminMaintMsg").value.trim() ||
-        "অ্যাপ মেইনটেনেন্স চলছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।";
+        "App is under maintenance. Please try again later.";
       const dailyRewardAmount = Number(document.getElementById("adminDailyRewardInput").value || 1);
 
       try {
@@ -3578,10 +3706,10 @@
           updatedAtMs: Date.now()
         }, { merge: true });
         SoundFX.success();
-        showToast("অ্যাপ সেটিংস সেভ হয়েছে!", "success");
+        showToast("App settings saved!", "success");
       } catch (e) {
         SoundFX.error();
-        showToast("সেটিংস সেভ করা যায়নি", "error");
+        showToast("Failed to save settings", "error");
       }
     }
   </script>
